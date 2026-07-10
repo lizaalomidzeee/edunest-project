@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="p-5 mb-5 bg-white rounded-4 shadow-sm border-start border-success border-5 text-center">
+        <img src="{{ url_for('static', filename='Picture1.jpg') }}" alt="EduNest Large Logo" width="80" class="mb-2">
+        <h1 class="display-4 fw-bold text-success">EduNest</h1>
+        <p class="fs-5 text-secondary">კეთილი იყოს შენი მობრძანება ციფრულ სასწავლო სივრცეში!</p>
+        <hr class="my-4 mx-5 text-muted">
+        <p class="fst-italic text-muted">"სწავლა იწყება სწორ ადგილას - EduNest."</p>
+    </div>
+
+    <h2 class="mb-2 fw-bold text-center"> ონლაინ სახელმძღვანელოები</h2>
+    <p class="text-center text-muted mb-5">აირჩიე საგანი და გადადი ელექტრონულ წიგნზე</p>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-2 col-sm-4 col-6">
+            <a href="{{ books.math }}" target="_blank" class="text-decoration-none">
+                <div class="card h-100 text-center shadow-sm p-4 subject-card bg-math">
+                    <div style="font-size: 2.5rem;"></div>
+                    <h5 class="fw-bold text-white mt-3 mb-0">მათემატიკა</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-2 col-sm-4 col-6">
+            <a href="{{ books.history }}" target="_blank" class="text-decoration-none">
+                <div class="card h-100 text-center shadow-sm p-4 subject-card bg-history">
+                    <div style="font-size: 2.5rem;"></div>
+                    <h5 class="fw-bold text-white mt-3 mb-0">ისტორია</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-2 col-sm-4 col-6">
+            <a href="{{ books.georgian }}" target="_blank" class="text-decoration-none">
+                <div class="card h-100 text-center shadow-sm p-4 subject-card bg-georgian">
+                    <div style="font-size: 2.5rem;"></div>
+                    <h5 class="fw-bold text-white mt-3 mb-0">ქართული</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-2 col-sm-4 col-6">
+            <a href="{{ books.physics }}" target="_blank" class="text-decoration-none">
+                <div class="card h-100 text-center shadow-sm p-4 subject-card bg-physics">
+                    <div style="font-size: 2.5rem;"></div>
+                    <h5 class="fw-bold text-white mt-3 mb-0">ფიზიკა</h5>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-2 col-sm-4 col-6">
+            <a href="{{ books.english }}" target="_blank" class="text-decoration-none">
+                <div class="card h-100 text-center shadow-sm p-4 subject-card bg-english">
+                    <div style="font-size: 2.5rem;"></div>
+                    <h5 class="fw-bold text-white mt-3 mb-0">ინგლისური</h5>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

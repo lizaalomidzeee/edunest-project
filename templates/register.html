@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-5">
+        <div class="card p-4 shadow-sm border-0 bg-white">
+            <h3 class="fw-bold text-center mb-4">რეგისტრაცია</h3>
+            <form method="POST" action="{{ url_for('main.register') }}">
+                <div class="mb-3">
+                    <label class="form-label">მომხმარებლის სახელი</label>
+                    <input type="text" name="username" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">ელ-ფოსტა</label>
+                    <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">პაროლი</label>
+                    <input type="password" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success w-100">რეგისტრაცია</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

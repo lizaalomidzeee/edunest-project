@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-4 fw-bold"> საერთო სასწავლო მასალები</h2>
+
+    <div class="mb-4 text-center">
+        <span class="me-2 fw-bold">გაფილტრე საგნით:</span>
+        <a href="{{ url_for('main.all_notes', subject='ყველა') }}" class="btn btn-sm {% if selected_subject == 'ყველა' %}btn-success{% else %}btn-outline-success{% endif %} m-1">ყველა</a>
+        <a href="{{ url_for('main.all_notes', subject='მათემატიკა') }}" class="btn btn-sm {% if selected_subject == 'მათემატიკა' %}btn-success{% else %}btn-outline-success{% endif %} m-1">მათემატიკა</a>
+        <a href="{{ url_for('main.all_notes', subject='ისტორია') }}" class="btn btn-sm {% if selected_subject == 'ისტორია' %}btn-success{% else %}btn-outline-success{% endif %} m-1">ისტორია</a>
+        <a href="{{ url_for('main.all_notes', subject='ქართული') }}" class="btn btn-sm {% if selected_subject == 'ქართული' %}btn-success{% else %}btn-outline-success{% endif %} m-1">ქართული</a>
+        <a href="{{ url_for('main.all_notes', subject='ფიზიკა') }}" class="btn btn-sm {% if selected_subject == 'ფიზიკა' %}btn-success{% else %}btn-outline-success{% endif %} m-1">ფიზიკა</a>
+        <a href="{{ url_for('main.all_notes', subject='ინგლისური') }}" class="btn btn-sm {% if selected_subject == 'ინგლისური' %}btn-success{% else %}btn-outline-success{% endif %} m-1">ინგლისური</a>
+    </div>
+
+    <div class="row g-4">
+        {% if notes %}
+            {% for note in notes %}
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0 bg-white subject-card" style="color: initial !important;">
+                    <div class="card-body">
+                        <span class="badge bg-success mb-2">{{ note.subject }}</span>
+                        <h5 class="card-title fw-bold text-dark">{{ note.title }}</h5>
+                        <p class="card-text text-muted mt-3">{{ note.content }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-end">
+                        <small class="text-muted">ავტორი: <strong>{{ note.author.username }}</strong></small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <p class="text-muted fs-5">ამ საგანში კონსპექტები ჯერ არავის აუტვირთავს. </p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

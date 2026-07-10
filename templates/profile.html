@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="fade-in">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card p-4 shadow-sm border-0 bg-white">
+                <h4 class="fw-bold mb-3 text-success"> ახალი კონსპექტი</h4>
+                <form method="POST" action="{{ url_for('main.profile') }}">
+                    <div class="mb-3">
+                        <label class="form-label">სათაური</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">საგანი</label>
+                        <select name="subject" class="form-select">
+                            <option value="მათემატიკა">მათემატიკა</option>
+                            <option value="ისტორია">ისტორია</option>
+                            <option value="ქართული">ქართული</option>
+                            <option value="ფიზიკა">ფიზიკა</option>
+                            <option value="ინგლისური">ინგლისური</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">კონტენტი / ფორმულა</label>
+                        <textarea name="content" rows="4" class="form-control" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">გაზიარება</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <h3 class="fw-bold mb-4"> მომხმარებელი: {{ user.username }}</h3>
+            <h5 class="text-secondary mb-3">ჩემი ატვირთული მასალები:</h5>
+            
+            {% if user.notes %}
+                <div class="row g-3">
+                    {% for note in user.notes %}
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0 bg-white">
+                            <div class="card-body">
+                                <span class="badge bg-success">{{ note.subject }}</span>
+                                <h5 class="fw-bold mt-2">{{ note.title }}</h5>
+                                <p class="text-muted">{{ note.content }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">ჯერჯერობით მასალები არ აგიტვირთავს.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
